@@ -1,0 +1,5 @@
+# Hooks Weather
+
+A small weather dashboard built with React Hooks and CSS Modules
+(Create React App 4, React 17).
+Weather data comes from [Open-Meteo](https://open-meteo.com/) (no API key needed).
