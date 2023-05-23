@@ -21,3 +21,17 @@ async function fetchJson(url, signal, operation) {
   }
 }
 
+export async function searchCities(name, signal) {
+  const query = String(name ?? '').trim();
+  if (query.length < 2) return [];
+  const url = new URL(GEOCODING_URL);
+  url.searchParams.set('name', query);
+  url.searchParams.set('count', '6');
+  url.searchParams.set('language', 'en');
+  const data = await fetchJson(url, signal, 'search for cities');
+
+  return data.results
+    .map(({ id, name, country, admin1, latitude, longitude, timezone }) => ({
+      id, name, country, admin1, latitude, longitude, timezone,
+    }));
+}
