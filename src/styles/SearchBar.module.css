@@ -1,3 +1,6 @@
 .searchBar { margin-bottom:8px; }
 .label { display:block; color:#27405f; font-size:13px; font-weight:800; margin:0 0 11px; }
+.inputWrap { position:relative; }
 .input { display:block; width:100%; background:#f9fbfe; color:#203756; border:1px solid #cbdced; border-radius:11px; padding:15px 16px 15px 47px; font-size:15px; }
+.input::placeholder { color:#9cafc1; }
+.searchIcon { color:#7899bc; font-size:31px; line-height:1; position:absolute; left:15px; top:9px; }
