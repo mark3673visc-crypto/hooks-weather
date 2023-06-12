@@ -30,6 +30,8 @@ export async function searchCities(name, signal) {
   url.searchParams.set('language', 'en');
   const data = await fetchJson(url, signal, 'search for cities');
 
+  if (data?.error) throw new Error(data.reason || 'City search is temporarily unavailable.');
+  if (data?.results === undefined) return [];
   return data.results
     .map(({ id, name, country, admin1, latitude, longitude, timezone }) => ({
       id, name, country, admin1, latitude, longitude, timezone,
