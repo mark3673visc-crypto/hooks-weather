@@ -37,3 +37,34 @@ export async function searchCities(name, signal) {
       id, name, country, admin1, latitude, longitude, timezone,
     }));
 }
+
+export async function getForecast(latitude, longitude, signal) {
+  const url = new URL(FORECAST_URL);
+  url.searchParams.set('latitude', String(latitude));
+  url.searchParams.set('longitude', String(longitude));
+  url.searchParams.set('current', 'temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m,is_day');
+  url.searchParams.set('daily', 'temperature_2m_min,temperature_2m_max,weather_code,precipitation_probability_max');
+  url.searchParams.set('forecast_days', '7');
+  url.searchParams.set('timezone', 'auto');
+  const data = await fetchJson(url, signal, 'load the forecast');
+
+  return {
+    observedAt: data.current.time || null,
+    current: {
+      temperature: data.current.temperature_2m,
+      feelsLike: data.current.apparent_temperature,
+      humidity: data.current.relative_humidity_2m,
+      windSpeed: data.current.wind_speed_10m,
+      weatherCode: data.current.weather_code,
+      isDay: data.current.is_day === 1,
+    },
+    daily: data.daily.time.map((date, index) => ({
+      date,
+      min: data.daily.temperature_2m_min[index],
+      max: data.daily.temperature_2m_max[index],
+      weatherCode: data.daily.weather_code[index],
+      rainChance: data.daily.precipitation_probability_max?.[index] ?? null,
+    })),
+    timezone: data.timezone || null,
+  };
+}
