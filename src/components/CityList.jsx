@@ -1,7 +1,11 @@
 import styles from '../styles/CityList.module.css';
 
 function CityList({ cities, loading, error, onSelect }) {
+  if (loading) return <p className={styles.status} role="status">Searching cities…</p>;
+  if (error) return <p className={styles.error} role="alert">{error}</p>;
   if (cities === null) return null;
+  if (cities.length === 0) return <p className={styles.status}>No matching cities. Try a more specific name.</p>;
+
   return (
     <ul className={styles.list} aria-label="City search results">
       {cities.map((city) => (
