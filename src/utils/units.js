@@ -5,3 +5,8 @@ export function formatTemperature(celsius, unit = 'C') {
   const value = safeUnit === 'F' ? (celsius * 9) / 5 + 32 : celsius;
   return `${Math.round(value)}°${safeUnit}`;
 }
+
+export function formatPercent(value) {
+  if (!Number.isFinite(value)) return '—';
+  return `${Math.round(value)}%`;
+}
