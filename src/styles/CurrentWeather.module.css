@@ -1,0 +1,8 @@
+.card { background:linear-gradient(132deg,#235db5 0%,#327ccc 50%,#66adcf 100%); color:#fff; border-radius: 22px; box-shadow:0 16px 36px rgba(36,98,170,.16); padding:30px 34px 20px; margin:22px 0 28px; overflow:hidden; }
+.header { display:flex; align-items:center; justify-content:space-between; gap:15px; }
+.overline { font-size:10px; font-weight:800; letter-spacing:.16em; opacity:.78; margin:0 0 7px; }
+.city { margin:0; font-size:29px; font-weight:800; letter-spacing:-.035em; }
+.region { opacity:.85; font-size:14px; margin:4px 0 0; }
+.emoji { font-size:74px; line-height:1; }
+.temperature { font-size:clamp(72px,13vw,100px); letter-spacing:-.08em; font-weight:800; line-height:1.1; margin-top:9px; }
+.condition { margin:0 0 24px; font-size:17px; font-weight:600; }
