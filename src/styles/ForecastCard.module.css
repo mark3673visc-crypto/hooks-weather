@@ -1,0 +1,7 @@
+.card { background:#fff; border:1px solid #e3ebf5; border-radius:15px; padding:17px 8px; text-align:center; box-shadow:0 3px 12px rgba(45,75,115,.035); }
+.day { margin:0; font-weight:800; font-size:14px; color:#1b3656; }
+.date { margin:3px 0 12px; color:#8193a9; font-size:11px; }
+.emoji { font-size:31px; line-height:1.1; margin:4px 0 14px; }
+.temps { display:flex; justify-content:center; gap:8px; margin:0; font-size:14px; }
+.max { font-weight:800; color:#203858; }
+.min { color:#8193a9; }
