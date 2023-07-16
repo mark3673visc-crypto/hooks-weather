@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react';
 import SearchBar from './components/SearchBar';
 import CityList from './components/CityList';
+import CurrentWeather from './components/CurrentWeather';
+import ForecastList from './components/ForecastList';
 import useDebounce from './hooks/useDebounce';
-import { searchCities } from './api/openMeteo';
+import { searchCities, getForecast } from './api/openMeteo';
 import styles from './styles/App.module.css';
 
 function App() {
@@ -14,6 +16,12 @@ function App() {
   const [citiesError, setCitiesError] = useState(null);
 
   const [selectedCity, setSelectedCity] = useState(null);
+  const [forecast, setForecast] = useState(null);
+  const [forecastLoading, setForecastLoading] = useState(false);
+  const [forecastError, setForecastError] = useState(null);
+  const [reloadKey, setReloadKey] = useState(0);
+
+  const [unit, setUnit] = useState('C');
 
   useEffect(() => {
     if (debouncedQuery.length < 2) {
@@ -37,6 +45,33 @@ function App() {
       });
     return () => controller.abort();
   }, [debouncedQuery]);
+
+  const cityId = selectedCity ? selectedCity.id : null;
+  const latitude = selectedCity ? selectedCity.latitude : null;
+  const longitude = selectedCity ? selectedCity.longitude : null;
+
+  useEffect(() => {
+    if (cityId === null) {
+      setForecast(null);
+      setForecastError(null);
+      setForecastLoading(false);
+      return;
+    }
+    const controller = new AbortController();
+    setForecast(null); // Never show another city's forecast while fetching.
+    setForecastLoading(true);
+    setForecastError(null);
+
+    getForecast(latitude, longitude, controller.signal)
+      .then(setForecast)
+      .catch((error) => {
+        if (error.name !== 'AbortError') setForecastError(error.message);
+      })
+      .finally(() => {
+        if (!controller.signal.aborted) setForecastLoading(false);
+      });
+    return () => controller.abort();
+  }, [cityId, latitude, longitude, reloadKey]);
 
   function handleSelectCity(city) {
     setQuery('');
@@ -64,6 +99,13 @@ function App() {
         )}
       </section>
 
+
+      {!forecastLoading && !forecastError && forecast && selectedCity && (
+        <>
+          <CurrentWeather city={selectedCity} current={forecast.current} unit={unit} observedAt={forecast.observedAt} />
+          <ForecastList daily={forecast.daily} unit={unit} />
+        </>
+      )}
     </main>
   );
 }
