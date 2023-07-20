@@ -99,6 +99,15 @@ function App() {
         )}
       </section>
 
+      <section aria-live="polite" aria-atomic="true">
+        {forecastLoading && <p className={styles.status} role="status">Loading the latest forecast…</p>}
+        {forecastError && (
+          <div className={styles.error} role="alert">
+            <span>{forecastError}</span>
+            <button className={styles.retry} onClick={() => setReloadKey((value) => value + 1)}>Retry</button>
+          </div>
+        )}
+      </section>
 
       {!forecastLoading && !forecastError && forecast && selectedCity && (
         <>
