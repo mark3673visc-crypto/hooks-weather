@@ -6,3 +6,7 @@
 .emoji { font-size:74px; line-height:1; }
 .temperature { font-size:clamp(72px,13vw,100px); letter-spacing:-.08em; font-weight:800; line-height:1.1; margin-top:9px; }
 .condition { margin:0 0 24px; font-size:17px; font-weight:600; }
+.stats { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; padding-top:18px; border-top:1px solid #ffffff60; }
+.stats div { display:flex; flex-direction:column; gap:6px; }
+.stats div span { opacity:.82; font-size:12px; }
+.stats div strong { font-size:17px; font-weight:750; }

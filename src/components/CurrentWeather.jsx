@@ -16,6 +16,11 @@ function CurrentWeather({ city, current, unit, observedAt }) {
       </div>
       <div className={styles.temperature}>{formatTemperature(current.temperature, unit)}</div>
       <p className={styles.condition}>{label}</p>
+      <div className={styles.stats}>
+        <div><span>Feels like</span><strong>{formatTemperature(current.feelsLike, unit)}</strong></div>
+        <div><span>Humidity</span><strong>{formatPercent(current.humidity)}</strong></div>
+        <div><span>Wind</span><strong>{Number.isFinite(current.windSpeed) ? `${Math.round(current.windSpeed)} km/h` : '—'}</strong></div>
+      </div>
     </section>
   );
 }
