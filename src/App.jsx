@@ -3,6 +3,7 @@ import SearchBar from './components/SearchBar';
 import CityList from './components/CityList';
 import CurrentWeather from './components/CurrentWeather';
 import ForecastList from './components/ForecastList';
+import UnitToggle from './components/UnitToggle';
 import useDebounce from './hooks/useDebounce';
 import { searchCities, getForecast } from './api/openMeteo';
 import styles from './styles/App.module.css';
@@ -90,6 +91,7 @@ function App() {
           <h1 className={styles.title}><span aria-hidden="true">⛅</span> Hooks Weather</h1>
           <p className={styles.subtitle}>Know the conditions. Plan the day.</p>
         </div>
+        <UnitToggle unit={unit} onChange={setUnit} />
       </header>
 
       <section className={styles.searchArea} aria-label="Find weather by city">
