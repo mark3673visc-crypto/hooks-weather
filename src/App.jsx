@@ -5,6 +5,7 @@ import CurrentWeather from './components/CurrentWeather';
 import ForecastList from './components/ForecastList';
 import UnitToggle from './components/UnitToggle';
 import useDebounce from './hooks/useDebounce';
+import useLocalStorage from './hooks/useLocalStorage';
 import { searchCities, getForecast } from './api/openMeteo';
 import styles from './styles/App.module.css';
 
@@ -22,7 +23,8 @@ function App() {
   const [forecastError, setForecastError] = useState(null);
   const [reloadKey, setReloadKey] = useState(0);
 
-  const [unit, setUnit] = useState('C');
+  const [storedUnit, setUnit] = useLocalStorage('unit', 'C');
+  const unit = storedUnit === 'F' ? 'F' : 'C';
 
   useEffect(() => {
     if (debouncedQuery.length < 2) {
