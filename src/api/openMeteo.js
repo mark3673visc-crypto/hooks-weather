@@ -1,6 +1,19 @@
 const GEOCODING_URL = 'https://geocoding-api.open-meteo.com/v1/search';
 const FORECAST_URL = 'https://api.open-meteo.com/v1/forecast';
 
+export function isValidCity(city) {
+  return Boolean(
+    city &&
+      Number.isInteger(city.id) &&
+      typeof city.name === 'string' &&
+      city.name.trim().length > 0 &&
+      Number.isFinite(city.latitude) &&
+      Number.isFinite(city.longitude) &&
+      Math.abs(city.latitude) <= 90 &&
+      Math.abs(city.longitude) <= 180
+  );
+}
+
 async function fetchJson(url, signal, operation) {
   let response;
   try {
@@ -32,7 +45,9 @@ export async function searchCities(name, signal) {
 
   if (data?.error) throw new Error(data.reason || 'City search is temporarily unavailable.');
   if (data?.results === undefined) return [];
+  if (!Array.isArray(data.results)) throw new Error('City search returned unexpected data.');
   return data.results
+    .filter(isValidCity)
     .map(({ id, name, country, admin1, latitude, longitude, timezone }) => ({
       id, name, country, admin1, latitude, longitude, timezone,
     }));
