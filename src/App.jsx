@@ -6,7 +6,7 @@ import ForecastList from './components/ForecastList';
 import UnitToggle from './components/UnitToggle';
 import useDebounce from './hooks/useDebounce';
 import useLocalStorage from './hooks/useLocalStorage';
-import { searchCities, getForecast } from './api/openMeteo';
+import { searchCities, getForecast, isValidCity } from './api/openMeteo';
 import styles from './styles/App.module.css';
 
 function App() {
@@ -17,7 +17,9 @@ function App() {
   const [citiesLoading, setCitiesLoading] = useState(false);
   const [citiesError, setCitiesError] = useState(null);
 
-  const [selectedCity, setSelectedCity] = useState(null);
+  // Preserve user's selection across reloads, but safely ignore invalid storage.
+  const [storedCity, setStoredCity] = useLocalStorage('selectedCity', null);
+  const selectedCity = isValidCity(storedCity) ? storedCity : null;
   const [forecast, setForecast] = useState(null);
   const [forecastLoading, setForecastLoading] = useState(false);
   const [forecastError, setForecastError] = useState(null);
@@ -81,7 +83,7 @@ function App() {
     setCities(null);
     setCitiesError(null);
     setCitiesLoading(false);
-    setSelectedCity(city);
+    setStoredCity(city);
   }
 
   const showSearchResults = trimmedQuery.length >= 2;
