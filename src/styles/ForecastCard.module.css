@@ -5,3 +5,4 @@
 .temps { display:flex; justify-content:center; gap:8px; margin:0; font-size:14px; }
 .max { font-weight:800; color:#203858; }
 .min { color:#8193a9; }
+.rain { color:#487ab6; font-size:12px; margin:12px 0 0; }

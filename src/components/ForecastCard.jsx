@@ -13,6 +13,7 @@ function ForecastCard({ date, min, max, code, rainChance, unit }) {
         <span className={styles.max}>{formatTemperature(max, unit)}</span>
         <span className={styles.min}>{formatTemperature(min, unit)}</span>
       </p>
+      <p className={styles.rain} title="Maximum precipitation probability">☂ {formatPercent(rainChance)}</p>
     </article>
   );
 }
