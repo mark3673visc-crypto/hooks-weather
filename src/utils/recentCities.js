@@ -12,3 +12,8 @@ export function sanitizeRecentCities(value) {
     return true;
   }).slice(0, MAX_RECENT);
 }
+
+export function rememberCity(previous, city) {
+  if (!isValidCity(city)) return sanitizeRecentCities(previous);
+  return sanitizeRecentCities([city, ...sanitizeRecentCities(previous).filter((item) => item.id !== city.id)]);
+}
