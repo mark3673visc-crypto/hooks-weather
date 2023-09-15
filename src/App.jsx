@@ -4,9 +4,11 @@ import CityList from './components/CityList';
 import CurrentWeather from './components/CurrentWeather';
 import ForecastList from './components/ForecastList';
 import UnitToggle from './components/UnitToggle';
+import RecentSearches from './components/RecentSearches';
 import useDebounce from './hooks/useDebounce';
 import useLocalStorage from './hooks/useLocalStorage';
 import { searchCities, getForecast, isValidCity } from './api/openMeteo';
+import { rememberCity, sanitizeRecentCities } from './utils/recentCities';
 import styles from './styles/App.module.css';
 
 function App() {
@@ -27,6 +29,8 @@ function App() {
 
   const [storedUnit, setUnit] = useLocalStorage('unit', 'C');
   const unit = storedUnit === 'F' ? 'F' : 'C';
+  const [storedRecent, setRecent] = useLocalStorage('recentCities', []);
+  const recent = sanitizeRecentCities(storedRecent);
 
   useEffect(() => {
     if (debouncedQuery.length < 2) {
@@ -83,6 +87,7 @@ function App() {
     setCities(null);
     setCitiesError(null);
     setCitiesLoading(false);
+    setRecent((previous) => rememberCity(previous, city));
     setStoredCity(city);
   }
 
@@ -103,6 +108,7 @@ function App() {
         {showSearchResults && (
           <CityList cities={cities} loading={citiesLoading} error={citiesError} onSelect={handleSelectCity} />
         )}
+        <RecentSearches cities={recent} onSelect={handleSelectCity} onClear={() => setRecent([])} />
       </section>
 
       <section aria-live="polite" aria-atomic="true">
