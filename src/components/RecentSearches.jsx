@@ -11,6 +11,7 @@ function RecentSearches({ cities, onSelect, onClear }) {
           {city.name}
         </button>
       ))}
+      <button type="button" className={styles.clear} onClick={onClear}>Clear</button>
     </div>
   );
 }

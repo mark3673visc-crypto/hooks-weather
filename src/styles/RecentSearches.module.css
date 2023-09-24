@@ -2,3 +2,4 @@
 .title { font-size:12px; font-weight:700; color:#6e8198; margin-right:3px; }
 .chip { border:1px solid #d7e4f1; background:#f5f9ff; color:#355c88; border-radius:99px; padding:6px 12px; font-size:12px; }
 .chip:hover { background:#e7f2ff; }
+.clear { color:#70839a; text-decoration:underline; border:0; background:none; font-size:12px; padding:4px 6px; }
