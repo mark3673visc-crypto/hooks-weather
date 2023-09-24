@@ -88,7 +88,11 @@ function App() {
     setCitiesError(null);
     setCitiesLoading(false);
     setRecent((previous) => rememberCity(previous, city));
-    setStoredCity(city);
+    if (selectedCity?.id === city.id) {
+      setReloadKey((value) => value + 1);
+    } else {
+      setStoredCity(city);
+    }
   }
 
   const showSearchResults = trimmedQuery.length >= 2;
