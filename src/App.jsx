@@ -131,6 +131,14 @@ function App() {
           <ForecastList daily={forecast.daily} unit={unit} />
         </>
       )}
+
+      {!selectedCity && (
+        <section className={styles.empty}>
+          <div className={styles.emptyIcon} aria-hidden="true">☀️</div>
+          <h2>Your forecast starts here</h2>
+          <p>Search for a city to see current conditions and the next seven days.</p>
+        </section>
+      )}
     </main>
   );
 }
