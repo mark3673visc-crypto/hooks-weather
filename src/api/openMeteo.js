@@ -24,6 +24,9 @@ async function fetchJson(url, signal, operation) {
   }
 
   if (!response.ok) {
+    if (response.status === 429) {
+      throw new Error('Weather service is busy. Please try again shortly.');
+    }
     throw new Error(`Could not ${operation} (HTTP ${response.status}).`);
   }
 
