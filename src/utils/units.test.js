@@ -1,5 +1,6 @@
 import { dayName, formatPercent, formatTemperature } from './units';
 import { rememberCity, sanitizeRecentCities } from './recentCities';
+import { describeWeather } from './weatherCodes';
 
 const city = (id, name = `City ${id}`) => ({ id, name, latitude: 10, longitude: 20, country: 'Testland' });
 
@@ -30,4 +31,9 @@ test('keeps five distinct and valid recent searches', () => {
 test('moves selected city to the front without duplicates', () => {
   const updated = rememberCity([city(1), city(2), city(3)], city(2));
   expect(updated.map((c) => c.id)).toEqual([2, 1, 3]);
+});
+
+test('WMO weather code lookups have a safe fallback', () => {
+  expect(describeWeather(0).label).toBe('Clear sky');
+  expect(describeWeather(-999).label).toBe('Unknown');
 });
