@@ -56,6 +56,24 @@ export async function searchCities(name, signal) {
     }));
 }
 
+function assertValidWeather(data) {
+  if (data?.error) throw new Error(data.reason || 'Forecast is temporarily unavailable.');
+  const current = data?.current;
+  const daily = data?.daily;
+  const fields = ['time', 'temperature_2m_min', 'temperature_2m_max', 'weather_code'];
+  if (
+    !current ||
+    !Number.isFinite(current.temperature_2m) ||
+    !Number.isFinite(current.weather_code) ||
+    !daily ||
+    !fields.every((field) => Array.isArray(daily[field])) ||
+    daily.time.length === 0 ||
+    !fields.every((field) => daily[field].length === daily.time.length)
+  ) {
+    throw new Error('Weather service returned incomplete forecast data.');
+  }
+}
+
 export async function getForecast(latitude, longitude, signal) {
   const url = new URL(FORECAST_URL);
   url.searchParams.set('latitude', String(latitude));
@@ -65,6 +83,7 @@ export async function getForecast(latitude, longitude, signal) {
   url.searchParams.set('forecast_days', '7');
   url.searchParams.set('timezone', 'auto');
   const data = await fetchJson(url, signal, 'load the forecast');
+  assertValidWeather(data);
 
   return {
     observedAt: data.current.time || null,
