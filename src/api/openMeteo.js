@@ -75,6 +75,12 @@ function assertValidWeather(data) {
 }
 
 export async function getForecast(latitude, longitude, signal) {
+  if (
+    !Number.isFinite(latitude) || !Number.isFinite(longitude) ||
+    Math.abs(latitude) > 90 || Math.abs(longitude) > 180
+  ) {
+    throw new Error('The selected city has invalid coordinates.');
+  }
   const url = new URL(FORECAST_URL);
   url.searchParams.set('latitude', String(latitude));
   url.searchParams.set('longitude', String(longitude));
