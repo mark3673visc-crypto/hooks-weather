@@ -29,3 +29,23 @@ test('avoids remote search when query is too short', async () => {
   global.fetch = () => { throw Error('should not fetch'); };
   expect(await searchCities(' M ')).toEqual([]);
 });
+
+test('encodes search parameters and filters broken geocoding results', async () => {
+  const getRequest = stubFetch({ results: [city, { ...city, id: null }, { ...city, id: 3, latitude: NaN }] });
+  const controller = new AbortController();
+  const results = await searchCities(' Manila & Philippines ', controller.signal);
+  expect(results).toHaveLength(1);
+  expect(results[0].name).toBe('Manila');
+  expect(getRequest().url.searchParams.get('name')).toBe('Manila & Philippines');
+  expect(getRequest().options.signal).toBe(controller.signal);
+});
+
+test('accepts empty geocoding responses', async () => {
+  stubFetch({});
+  expect(await searchCities('unknown')).toEqual([]);
+});
+
+test('rejects malformed city search payloads', async () => {
+  stubFetch({ results: 'invalid' });
+  await expect(searchCities('Manila')).rejects.toThrow(/unexpected data/);
+});
