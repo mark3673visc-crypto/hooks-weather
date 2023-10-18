@@ -70,3 +70,13 @@ test('detects incomplete response rather than crashing a component', async () =>
   stubFetch({ current: {}, daily: {} });
   await expect(getForecast(14, 121)).rejects.toThrow(/incomplete/);
 });
+
+test('handles API rate limiting', async () => {
+  stubFetch({}, { status: 429 });
+  await expect(getForecast(14, 121)).rejects.toThrow(/busy/);
+});
+
+test('handles invalid JSON', async () => {
+  global.fetch = async () => ({ ok: true, status: 200, json: () => { throw SyntaxError('Bad JSON'); } });
+  await expect(searchCities('Manila')).rejects.toThrow(/unreadable/);
+});
