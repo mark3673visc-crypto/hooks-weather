@@ -49,3 +49,24 @@ test('rejects malformed city search payloads', async () => {
   stubFetch({ results: 'invalid' });
   await expect(searchCities('Manila')).rejects.toThrow(/unexpected data/);
 });
+
+test('normalises the current weather and daily forecast', async () => {
+  const getRequest = stubFetch(forecastFixture);
+  const data = await getForecast(14.6, 120.98);
+  expect(data.current).toEqual({ temperature: 29.5, feelsLike: 33.2, humidity: 82, windSpeed: 9, weatherCode: 2, isDay: true });
+  expect(data.daily[1].rainChance).toBe(70);
+  expect(data.daily[0].date).toBe('2020-12-09');
+  expect(data.timezone).toBe('Asia/Manila');
+  expect(getRequest().url.searchParams.get('forecast_days')).toBe('7');
+  expect(getRequest().url.searchParams.get('daily')).toContain('precipitation_probability_max');
+});
+
+test('rejects bad coordinates before fetching', async () => {
+  global.fetch = () => { throw Error('should not fetch'); };
+  await expect(getForecast(1000, 120)).rejects.toThrow(/invalid coordinates/);
+});
+
+test('detects incomplete response rather than crashing a component', async () => {
+  stubFetch({ current: {}, daily: {} });
+  await expect(getForecast(14, 121)).rejects.toThrow(/incomplete/);
+});
