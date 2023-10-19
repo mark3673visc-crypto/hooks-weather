@@ -80,3 +80,13 @@ test('handles invalid JSON', async () => {
   global.fetch = async () => ({ ok: true, status: 200, json: () => { throw SyntaxError('Bad JSON'); } });
   await expect(searchCities('Manila')).rejects.toThrow(/unreadable/);
 });
+
+test('passes through cancellation', async () => {
+  global.fetch = async () => { const e = new Error('aborted'); e.name = 'AbortError'; throw e; };
+  await expect(searchCities('Manila')).rejects.toMatchObject({ name: 'AbortError' });
+});
+
+test('explains network failure to the user', async () => {
+  global.fetch = async () => { throw new TypeError('network unreachable'); };
+  await expect(getForecast(14, 121)).rejects.toThrow(/connection/);
+});
