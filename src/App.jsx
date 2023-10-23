@@ -95,7 +95,8 @@ function App() {
     }
   }
 
-  const showSearchResults = trimmedQuery.length >= 2;
+  const isDebouncing = trimmedQuery.length >= 2 && debouncedQuery !== trimmedQuery;
+  const showSearchResults = trimmedQuery.length >= 2 && !isDebouncing;
 
   return (
     <main className={styles.app}>
@@ -109,6 +110,7 @@ function App() {
 
       <section className={styles.searchArea} aria-label="Find weather by city">
         <SearchBar value={query} onChange={setQuery} />
+        {isDebouncing && <p className={styles.status} role="status">Finding matching cities…</p>}
         {showSearchResults && (
           <CityList cities={cities} loading={citiesLoading} error={citiesError} onSelect={handleSelectCity} />
         )}
