@@ -10,6 +10,7 @@ function SearchBar({ value, onChange }) {
           placeholder="Try Manila, London, or Tokyo…" autoComplete="off"
           value={value} onChange={(event) => onChange(event.target.value)} />
       </div>
+      {value.trim().length === 1 && <p className={styles.hint}>Enter at least two characters.</p>}
     </div>
   );
 }
