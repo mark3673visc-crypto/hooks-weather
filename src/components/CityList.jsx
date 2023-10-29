@@ -11,10 +11,12 @@ function CityList({ cities, loading, error, onSelect }) {
       {cities.map((city) => (
         <li key={city.id}>
           <button type="button" className={styles.item} onClick={() => onSelect(city)}>
+            <span className={styles.locationIcon} aria-hidden="true">⌖</span>
             <span className={styles.details}>
               <strong>{city.name}</strong>
               <span className={styles.meta}>{[city.admin1, city.country].filter(Boolean).join(', ')}</span>
             </span>
+            <span className={styles.arrow} aria-hidden="true">→</span>
           </button>
         </li>
       ))}
