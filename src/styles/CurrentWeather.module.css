@@ -10,3 +10,4 @@
 .stats div { display:flex; flex-direction:column; gap:6px; }
 .stats div span { opacity:.82; font-size:12px; }
 .stats div strong { font-size:17px; font-weight:750; }
+.timestamp { margin:22px 0 0; font-size:11px; opacity:.74; }

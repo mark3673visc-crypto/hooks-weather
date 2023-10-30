@@ -21,6 +21,7 @@ function CurrentWeather({ city, current, unit, observedAt }) {
         <div><span>Humidity</span><strong>{formatPercent(current.humidity)}</strong></div>
         <div><span>Wind</span><strong>{Number.isFinite(current.windSpeed) ? `${Math.round(current.windSpeed)} km/h` : '—'}</strong></div>
       </div>
+      {observedAt && <p className={styles.timestamp}>Latest reported conditions: {observedAt.replace('T', ' ')} (local time)</p>}
     </section>
   );
 }
