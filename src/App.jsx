@@ -102,6 +102,7 @@ function App() {
     <main className={styles.app}>
       <header className={styles.header}>
         <div>
+          <p className={styles.eyebrow}>CITY WEATHER · LIVE FORECAST</p>
           <h1 className={styles.title}><span aria-hidden="true">⛅</span> Hooks Weather</h1>
           <p className={styles.subtitle}>Know the conditions. Plan the day.</p>
         </div>
@@ -141,6 +142,9 @@ function App() {
           <p>Search for a city to see current conditions and the next seven days.</p>
         </section>
       )}
+      <footer className={styles.footer}>
+        Data: <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a>
+      </footer>
     </main>
   );
 }
