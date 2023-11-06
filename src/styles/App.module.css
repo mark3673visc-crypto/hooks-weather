@@ -12,3 +12,4 @@
 .empty h2 { font-size: 22px; margin: 0 0 8px; }
 .empty p { color: #607389; margin: 0; }
 .footer { text-align: center; font-size: 12px; color: #687c94; margin-top: 36px; }
+@media (max-width: 560px) { .app { padding: 28px 14px 24px; } .header { align-items: flex-start; } .title { font-size: 29px; } .subtitle { font-size: 13px; } .searchArea { padding: 16px 12px 8px; } }
