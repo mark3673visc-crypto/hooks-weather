@@ -12,3 +12,8 @@ npm start
 ```
 
 Open `http://localhost:3000`.
+
+```bash
+npm test       # unit tests (Jest)
+npm run build  # production build in build/
+```
