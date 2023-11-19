@@ -1,3 +1,9 @@
+/**
+ * Small, dependency-free wrappers for Open-Meteo's geocoding and forecast APIs.
+ * Both accept an AbortSignal so React effects can cancel obsolete requests.
+ * The forecast response is normalised here, rather than in view components.
+ * API reference: https://open-meteo.com/en/docs and /en/docs/geocoding-api
+ */
 const GEOCODING_URL = 'https://geocoding-api.open-meteo.com/v1/search';
 const FORECAST_URL = 'https://api.open-meteo.com/v1/forecast';
 
