@@ -17,3 +17,6 @@ Open `http://localhost:3000`.
 npm test       # unit tests (Jest)
 npm run build  # production build in build/
 ```
+
+The `.npmrc` file sets `--openssl-legacy-provider` so the older webpack 4
+toolchain runs on current Node versions.
